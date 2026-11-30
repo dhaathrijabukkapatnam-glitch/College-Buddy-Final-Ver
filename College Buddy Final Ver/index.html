@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en" data-theme="sunbaked" data-font="lexend">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A quiet, offline companion for hourly attendance and gentle planning.">
+  <meta name="theme-color" content="#f6e3d5">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Fraunces:wght@900&amp;family=Inter:wght@500&amp;family=Lexend+Mega:wght@800&amp;family=Plus+Jakarta+Sans:wght@600&amp;display=swap">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800&amp;display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <title>College Companion</title>
+</head>
+<body class="theme-regular">
+  <div class="wrap">
+
+    <header class="top">
+      <div class="identity">
+        <div id="pet" class="pet calm" aria-hidden="true">
+          <i class="eye a"></i><i class="eye b"></i><i class="mouth"></i>
+        </div>
+        <div>
+          <h1>College Companion</h1>
+          <p id="petLine" class="quiet">A quiet place to keep track.</p>
+        </div>
+      </div>
+      <div class="looks">
+        <div class="look-row" role="group" aria-label="Colour pack">
+          <span class="look-label">colour</span>
+          <button type="button" class="swatch charcoal" data-theme-value="charcoal" aria-label="Warm Charcoal colour pack" title="Warm Charcoal" aria-pressed="false"></button>
+          <button type="button" class="swatch sunbaked" data-theme-value="sunbaked" aria-label="Sunbaked Terracotta colour pack" title="Sunbaked Terracotta" aria-pressed="true"></button>
+          <button type="button" class="swatch sage" data-theme-value="sage" aria-label="Sage Oasis colour pack" title="Sage Oasis" aria-pressed="false"></button>
+        </div>
+        <div class="look-row" role="group" aria-label="Font pack">
+          <span class="look-label">type</span>
+          <button type="button" class="type-btn" data-font-value="lexend" title="Lexend Mega heading + Inter body" aria-pressed="true">Lx</button>
+          <button type="button" class="type-btn" data-font-value="fraunces" title="Fraunces heading + Plus Jakarta Sans body" aria-pressed="false">Fr</button>
+          <button type="button" class="type-btn" data-font-value="cabinet" title="Cabinet Grotesk heading + Atkinson Hyperlegible body" aria-pressed="false">Cb</button>
+        </div>
+        <div class="look-row" role="group" aria-label="Visual style">
+          <span class="look-label">style</span>
+          <button type="button" class="type-btn style-btn" data-style-value="regular" title="Regular — tactile cards" aria-pressed="true">Regular</button>
+          <button type="button" class="type-btn style-btn" data-style-value="sketchy" title="Sketchy — hand-drawn journal" aria-pressed="false">Sketchy</button>
+          <button type="button" class="type-btn style-btn" data-style-value="technical" title="Technical — graph paper" aria-pressed="false">Technical</button>
+        </div>
+        <div class="look-row">
+          <span class="look-label">art</span>
+          <button type="button" class="type-btn" id="uploadArt" title="Upload your own companion art" aria-label="Upload companion art">+</button>
+          <button type="button" class="type-btn hidden" id="removeArt" title="Go back to the drawn companion" aria-label="Remove custom art">×</button>
+          <input type="file" id="artFile" accept="image/*" hidden>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button type="button" class="tab active" role="tab" aria-selected="true" data-tab="today">Today</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-tab="miss">Miss</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-tab="setup">Setup</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-tab="mind">Mind</button>
+    </nav>
+
+    <main>
+
+      <!-- ============================ TODAY ============================ -->
+      <section id="tab-today" class="panel active" role="tabpanel">
+        <p id="modeText" class="mode"></p>
+
+        <section class="block">
+          <div class="head"><h2>Check in</h2><span id="checkinStamp" class="quiet"></span></div>
+          <div class="sliders">
+            <label class="slider"><span>Energy <output id="energyVal">3</output></span>
+              <input type="range" id="energy" min="1" max="5" value="3"></label>
+            <label class="slider"><span>Clarity <output id="clarityVal">3</output></span>
+              <input type="range" id="clarity" min="1" max="5" value="3"></label>
+            <label class="slider"><span>Stress <output id="stressVal">2</output></span>
+              <input type="range" id="stress" min="1" max="5" value="2"></label>
+          </div>
+          <label class="sr-only" for="checkinNote">Note</label>
+          <input id="checkinNote" class="note" maxlength="140" placeholder="One-line note (optional)">
+        </section>
+
+        <section class="block">
+          <div class="head"><h2>Hours today</h2><span class="quiet">attended / held</span></div>
+          <div id="hourList" class="rows"></div>
+        </section>
+
+        <section class="block">
+          <div class="head"><h2>Next up</h2><button type="button" class="text" data-goto="mind">all tasks</button></div>
+          <div id="todayTasks" class="rows"></div>
+        </section>
+      </section>
+
+      <!-- ============================= MISS ============================= -->
+      <section id="tab-miss" class="panel" role="tabpanel">
+        <section class="block">
+          <div class="head"><h2>What will I miss?</h2></div>
+          <div class="date-row">
+            <input type="date" id="simDate" aria-label="Date to simulate">
+            <button type="button" id="btnTomorrow">Tomorrow</button>
+            <button type="button" id="btnMonday">Next Monday</button>
+          </div>
+        </section>
+        <div id="missOutput"></div>
+      </section>
+
+      <!-- ============================ SETUP ============================ -->
+      <section id="tab-setup" class="panel" role="tabpanel">
+        <details class="fold" open>
+          <summary>Subjects I attend</summary>
+          <form id="subjectForm" class="inline-form">
+            <label class="sr-only" for="newSubject">Subject name</label>
+            <input id="newSubject" placeholder="Subject name" maxlength="60" required>
+            <button type="submit">Add</button>
+          </form>
+          <div id="subjectRows" class="rows"></div>
+        </details>
+
+        <details class="fold">
+          <summary>Weekly hours</summary>
+          <p class="quiet small">Each timetable slot counts as one hour of that subject.</p>
+          <div id="timetableRows"></div>
+          <form id="slotForm" class="inline-form">
+            <label class="sr-only" for="slotDay">Day</label>
+            <select id="slotDay">
+              <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+              <option>Thursday</option><option>Friday</option><option>Saturday</option>
+            </select>
+            <label class="sr-only" for="slotSubject">Subject</label>
+            <select id="slotSubject"></select>
+            <label class="sr-only" for="slotTime">Time</label>
+            <input type="time" id="slotTime" value="09:00">
+            <button type="submit">Add</button>
+          </form>
+        </details>
+
+        <details class="fold">
+          <summary>Calendar</summary>
+          <form id="calendarForm" class="inline-form">
+            <label>Start <input type="date" id="semStart"></label>
+            <label>End <input type="date" id="semEnd"></label>
+            <button type="submit">Save</button>
+          </form>
+
+          <h3>Declared holidays</h3>
+          <form id="holidayForm" class="inline-form">
+            <label class="sr-only" for="holidayDate">Holiday date</label>
+            <input type="date" id="holidayDate" required>
+            <label class="sr-only" for="holidayLabel">Holiday label</label>
+            <input id="holidayLabel" placeholder="Holiday name" maxlength="60" required>
+            <button type="submit">Add</button>
+          </form>
+          <div id="holidayRows" class="mini-rows"></div>
+
+          <h3>Exam weeks</h3>
+          <form id="examForm" class="inline-form">
+            <label class="sr-only" for="examStart">Exam start</label><input type="date" id="examStart" required>
+            <label class="sr-only" for="examEnd">Exam end</label><input type="date" id="examEnd" required>
+            <label class="sr-only" for="examLabel">Exam label</label><input id="examLabel" placeholder="Exam name" maxlength="60" required>
+            <button type="submit">Add</button>
+          </form>
+          <div id="examRows" class="mini-rows"></div>
+
+          <h3>Day swaps</h3>
+          <p class="quiet small">When a date follows another day's timetable.</p>
+          <form id="overrideForm" class="inline-form">
+            <label class="sr-only" for="overrideDate">Date</label><input type="date" id="overrideDate" required>
+            <label class="sr-only" for="overrideDay">Follow day</label>
+            <select id="overrideDay">
+              <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+              <option>Thursday</option><option>Friday</option><option>Saturday</option>
+            </select>
+            <button type="submit">Add</button>
+          </form>
+          <div id="overrideRows" class="mini-rows"></div>
+        </details>
+      </section>
+
+      <!-- ============================= MIND ============================ -->
+      <section id="tab-mind" class="panel" role="tabpanel">
+        <section class="block">
+          <div class="head"><h2>Last 14 days</h2>
+            <div class="legend" aria-hidden="true"><span class="e">energy</span><span class="c">clarity</span><span class="s">stress</span></div>
+          </div>
+          <div id="chart" class="chart" role="img" aria-label="Energy, clarity and stress over 14 days"></div>
+          <div id="history" class="mini-rows"></div>
+        </section>
+
+        <section class="block">
+          <div class="head"><h2>Tasks</h2><span id="taskCount" class="quiet"></span></div>
+          <form id="taskForm" class="inline-form">
+            <label class="sr-only" for="taskTitle">Task title</label>
+            <input id="taskTitle" placeholder="What needs doing?" maxlength="120" required>
+            <label class="sr-only" for="taskSubject">Subject</label><select id="taskSubject"></select>
+            <label class="sr-only" for="taskDue">Due date</label><input type="date" id="taskDue" required>
+            <label class="sr-only" for="taskLoad">Cognitive load</label>
+            <select id="taskLoad"><option>High Focus</option><option>Low Friction</option></select>
+            <button type="submit">Add</button>
+          </form>
+          <div id="taskRows" class="rows"></div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span id="saveNote" class="quiet">Saved on this device</span>
+      <span class="foot-actions">
+        <button type="button" id="exportBtn">Export JSON</button>
+        <button type="button" id="importBtn">Import JSON</button>
+        <input type="file" id="importFile" accept="application/json,.json" hidden>
+      </span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

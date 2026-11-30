@@ -1,0 +1,755 @@
+/* ==========================================================================
+   College Companion — minimal styles.
+   Three palettes: peach (soft peach + warm cream), clay (muted red), night
+   (dark warm background, off-white / warm grey text). No gradients or shadows.
+   ========================================================================== */
+
+/* ------------------------------- colour packs ---------------------------- */
+/* Each pack only changes colours. Font packs below are fully independent. */
+
+html[data-theme='charcoal'] {
+  color-scheme: dark;
+  --bg: #201e1c;
+  --surface: #292623;
+  --ink: #f3e9d9;
+  --muted: #c2b3a2;
+  --line: #3b3631;
+  --accent: #d9b89b;
+  --accent-soft: #383129;
+  --good: #adc7a3;
+  --bad: #dda096;
+  --pet: #c9a88d;
+  --meta: '#201e1c';
+  --sketch-ink: #f3e9d9;                 /* hand-ink on dark: warm cream */
+  --grid-line: rgba(243, 233, 217, 0.10); /* visible graph paper on dark */
+}
+
+html[data-theme='sunbaked'] {
+  color-scheme: light;
+  --bg: #f6e3d5;
+  --surface: #fcf1e8;
+  --ink: #5a2429;
+  --muted: #8c6260;
+  --line: #ddc1b3;
+  --accent: #8f4045;
+  --accent-soft: #efd6ca;
+  --good: #6b7f5e;
+  --bad: #a63f45;
+  --pet: #c98573;
+  --meta: '#f6e3d5';
+  --sketch-ink: #3c342f;               /* classic hand-ink brown */
+  --grid-line: rgba(43, 38, 34, 0.08); /* earthy graph paper */
+}
+
+html[data-theme='sage'] {
+  color-scheme: light;
+  --bg: #e6eee3;
+  --surface: #f3f8f0;
+  --ink: #1f3d2b;
+  --muted: #607b66;
+  --line: #c5d6c2;
+  --accent: #2f5c40;
+  --accent-soft: #d7e6d5;
+  --good: #3d6b4a;
+  --bad: #9c4b48;
+  --pet: #8fb295;
+  --meta: '#e6eee3';
+  --sketch-ink: #2f3a2e;               /* forest-green hand ink */
+  --grid-line: rgba(31, 61, 43, 0.08);
+}
+
+/* -------------------------------- font packs ----------------------------- */
+
+:root, html[data-font='lexend'] {
+  --font-head: 'Lexend Mega', 'Lexend', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --head-weight: 800;
+  --body-weight: 500;
+  --head-spacing: -0.01em;
+}
+html[data-font='fraunces'] {
+  --font-head: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --head-weight: 900;
+  --body-weight: 600;
+  --head-spacing: -0.02em;
+}
+html[data-font='cabinet'] {
+  --font-head: 'Cabinet Grotesk', 'Arial Black', system-ui, sans-serif;
+  --font-body: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --head-weight: 800;
+  --body-weight: 400;
+  --head-spacing: -0.01em;
+}
+
+/* Shared by the styles; --line follows the active colour pack. */
+:root {
+  --tech-shadow: 3px 3px 0 var(--line);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: var(--body-weight);
+  line-height: 1.55;
+}
+
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 {
+  font-family: var(--font-head);
+  font-weight: var(--head-weight);
+  letter-spacing: var(--head-spacing);
+}
+h1 { font-size: 1.18rem; }
+h2 { font-size: 0.88rem; }
+h3 { font-size: 0.78rem; color: var(--muted); margin: 18px 0 8px; }
+input, select, button { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+.quiet { color: var(--muted); font-size: 0.78rem; }
+.small { font-size: 0.78rem; }
+
+.wrap { max-width: 720px; margin: 0 auto; padding: 22px 18px 48px; }
+
+/* ------------------------------- top bar --------------------------------- */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding-bottom: 18px; }
+.identity { display: flex; align-items: center; gap: 12px; }
+.identity p { margin-top: 2px; }
+
+/* A tiny CSS companion. Its expression reacts to the check-in. */
+.pet {
+  position: relative; flex: 0 0 46px; width: 46px; height: 46px;
+  border-radius: 48% 48% 44% 44%;
+  background: var(--pet);
+}
+.pet .eye { position: absolute; top: 16px; width: 5px; height: 7px; border-radius: 50%; background: var(--ink); opacity: 0.75; }
+.pet .eye.a { left: 14px; }
+.pet .eye.b { right: 14px; }
+.pet .mouth {
+  position: absolute; left: 50%; top: 26px; width: 11px; height: 6px;
+  border-bottom: 2px solid var(--ink); border-radius: 0 0 12px 12px;
+  transform: translateX(-50%); opacity: 0.65;
+}
+.pet.tired .eye { height: 3px; top: 19px; border-radius: 2px; }
+.pet.alert .eye { height: 9px; top: 15px; }
+.pet.alert .mouth { border-bottom: 0; border-top: 2px solid var(--ink); border-radius: 12px 12px 0 0; top: 30px; }
+.pet.custom { background: none; }
+.pet img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+
+/* Colour, type and art controls stay small so the page stays quiet. */
+.looks { display: flex; flex-direction: column; gap: 5px; align-items: flex-start; }
+@media (min-width: 520px) { .looks { flex-direction: row; align-items: center; gap: 12px; } }
+.look-row { display: flex; align-items: center; gap: 4px; }
+.look-label { font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-right: 2px; }
+.swatch { width: 19px; height: 19px; border-radius: 50%; border: 1px solid var(--line); padding: 0; }
+.swatch.charcoal { background: #201e1c; }
+.swatch.sunbaked { background: #d99b82; }
+.swatch.sage { background: #9ab99b; }
+.swatch[aria-pressed='true'], .type-btn[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--accent); }
+.type-btn { min-height: 26px; padding: 2px 6px; font-size: 0.66rem; border-radius: 6px; }
+.style-btn { padding: 2px 7px; }
+.hidden { display: none; }
+
+/* --------------------------------- tabs --------------------------------- */
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 6px; }
+.tab {
+  border: 0; background: none; padding: 9px 13px; color: var(--muted);
+  font-size: 0.84rem; border-bottom: 2px solid transparent; margin-bottom: -1px;
+}
+.tab.active { color: var(--ink); border-bottom-color: var(--accent); font-weight: 650; }
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* -------------------------------- blocks -------------------------------- */
+.block { padding: 20px 0; border-bottom: 1px solid var(--line); }
+.head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.head h2 { color: var(--ink); }
+.text { border: 0; background: none; color: var(--accent); font-size: 0.78rem; padding: 0; }
+.mode { padding: 14px 0 0; color: var(--accent); font-size: 0.86rem; }
+
+/* -------------------------------- inputs --------------------------------- */
+input[type='text'], input[type='date'], input[type='time'], input[type='number'], select, .note {
+  min-height: 36px; padding: 7px 9px; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 8px; width: 100%;
+}
+input:focus, select:focus { border-color: var(--accent); }
+button {
+  min-height: 34px; padding: 6px 12px; border: 1px solid var(--line);
+  border-radius: 8px; background: var(--surface); font-size: 0.8rem;
+}
+button:hover { border-color: var(--accent); }
+.note { margin-top: 12px; font-size: 0.85rem; }
+input::placeholder { color: var(--muted); }
+
+.sliders { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 560px) { .sliders { grid-template-columns: repeat(3, 1fr); } }
+.slider { display: flex; flex-direction: column; gap: 4px; font-size: 0.8rem; color: var(--muted); }
+.slider > span { display: flex; justify-content: space-between; }
+.slider output { color: var(--accent); font-weight: 650; }
+input[type='range'] { width: 100%; accent-color: var(--accent); }
+
+.inline-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin-bottom: 12px; }
+.inline-form input, .inline-form select { flex: 1 1 120px; width: auto; }
+.inline-form label { display: flex; flex-direction: column; gap: 3px; font-size: 0.72rem; color: var(--muted); }
+.inline-form button { flex: 0 0 auto; }
+
+/* --------------------------------- rows --------------------------------- */
+.rows { display: flex; flex-direction: column; gap: 6px; }
+.row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  padding: 9px 0; border-bottom: 1px solid var(--line);
+}
+.row:last-child { border-bottom: 0; }
+.row-main { flex: 1 1 150px; min-width: 0; }
+.row-main strong { display: block; font-weight: 550; font-size: 0.88rem; }
+.row-main small { display: block; color: var(--muted); font-size: 0.72rem; }
+.row-value { font-variant-numeric: tabular-nums; font-size: 0.82rem; color: var(--muted); }
+.row-pct { font-variant-numeric: tabular-nums; font-weight: 650; min-width: 48px; text-align: right; }
+.row-pct.low { color: var(--bad); }
+.row-pct.ok { color: var(--good); }
+.row-acts { display: flex; gap: 5px; flex-wrap: wrap; }
+.row-acts button { min-height: 30px; padding: 4px 9px; font-size: 0.74rem; }
+.row-acts .quiet-btn { color: var(--muted); }
+.empty { color: var(--muted); font-size: 0.82rem; padding: 10px 0; }
+
+/* Setup subject rows: tiny inline inputs, no labels clutter. */
+.subject-row input.name { flex: 1 1 130px; min-width: 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; padding: 4px 0; font-weight: 550; }
+.subject-row input.topic { flex: 1 1 100%; border: 0; border-bottom: 1px dashed var(--line); border-radius: 0; background: transparent; padding: 3px 0; font-size: 0.74rem; color: var(--muted); }
+.subject-row label { font-size: 0.72rem; color: var(--muted); }
+.subject-row input[type='number'] { width: 62px; min-height: 30px; padding: 4px 6px; text-align: center; }
+.remove { border: 0; background: none; color: var(--muted); padding: 4px 7px; font-size: 1rem; }
+.remove:hover { color: var(--bad); }
+
+/* ------------------------------- folds ----------------------------------- */
+.fold { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.fold summary { cursor: pointer; font-weight: 650; font-size: 0.88rem; list-style: none; }
+.fold summary::before { content: '+ '; color: var(--accent); }
+.fold[open] summary::before { content: '− '; }
+.mini-rows { display: flex; flex-direction: column; gap: 5px; }
+.mini-row { display: flex; justify-content: space-between; gap: 10px; align-items: center; font-size: 0.78rem; border-bottom: 1px solid var(--line); padding: 5px 0; }
+.mini-row:last-child { border-bottom: 0; }
+.mini-row span { color: var(--muted); }
+
+/* ------------------------------- simulator ------------------------------- */
+.date-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.date-row input { flex: 1 1 150px; }
+.sim-lead { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 0.86rem; }
+.sim-lead strong { display: block; font-weight: 650; margin-bottom: 3px; }
+.sim-lead.bad strong { color: var(--bad); }
+.impact { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.impact .cell { font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.impact .cell span { color: var(--muted); }
+.impact .low { color: var(--bad); }
+
+/* --------------------------------- chart --------------------------------- */
+.legend { display: flex; gap: 9px; font-size: 0.68rem; color: var(--muted); }
+.legend .e::before, .legend .c::before, .legend .s::before { content: '•'; margin-right: 3px; }
+.legend .e::before { color: #b9836c; }
+.legend .c::before { color: #7fa0a0; }
+.legend .s::before { color: var(--bad); }
+.chart { display: flex; align-items: flex-end; gap: 4px; height: 120px; overflow-x: auto; }
+.chart-col { flex: 1 0 20px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; }
+.bars { display: flex; align-items: flex-end; gap: 2px; height: 90px; }
+.bar { width: 5px; min-height: 2px; border-radius: 3px 3px 0 0; }
+.bar.e { background: #b9836c; }
+.bar.c { background: #7fa0a0; }
+.bar.s { background: var(--bad); }
+.chart-col small { font-size: 0.62rem; color: var(--muted); }
+
+/* --------------------------------- foot --------------------------------- */
+.foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 20px; }
+.foot-actions { display: flex; gap: 6px; }
+.foot button { font-size: 0.76rem; }
+.toast {
+  position: fixed; left: 50%; bottom: 18px; transform: translate(-50%, 12px);
+  background: var(--ink); color: var(--bg); padding: 9px 14px; border-radius: 8px;
+  font-size: 0.8rem; opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s;
+  max-width: 90vw;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ==========================================================================
+   VISUAL STYLES
+   Each style only changes shape/texture. Colour packs and font packs above
+   still own every colour and typeface, so any combination is safe to mix.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   STYLE A — REGULAR: tactile cards, pill tabs, badge readouts
+   -------------------------------------------------------------------------- */
+body.theme-regular .block,
+body.theme-regular .fold {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  padding: 20px 20px 22px;
+  margin-bottom: 16px;
+}
+body.theme-regular .head { margin-bottom: 16px; }
+body.theme-regular .mode {
+  margin-bottom: 16px;
+  padding: 14px 18px;
+  background: var(--accent-soft);
+  border-radius: 18px;
+}
+body.theme-regular .rows { gap: 10px; }
+body.theme-regular .row {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+body.theme-regular .row:last-child { border-bottom: 1px solid var(--line); }
+body.theme-regular .tabs { border-bottom: 0; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+body.theme-regular .tab {
+  border: 1px solid var(--line);
+  border-radius: 50px;
+  background: var(--surface);
+  padding: 9px 18px;
+  margin-bottom: 0;
+}
+body.theme-regular .tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+  font-weight: 700;
+}
+body.theme-regular .slider > span { align-items: center; gap: 8px; }
+body.theme-regular .slider output {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 26px; height: 26px; padding: 0 7px;
+  border-radius: 50px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.78rem;
+}
+body.theme-regular .row-acts button {
+  border-radius: 50px;
+  min-height: 32px;
+  padding: 5px 14px;
+  transition: transform 0.12s ease;
+}
+body.theme-regular .row-acts button[data-action='attendHour'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+  font-weight: 650;
+}
+body.theme-regular .row-acts button[data-action='missHour'] {
+  background: transparent;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+body.theme-regular .row-acts button:active { transform: scale(0.98); }
+body.theme-regular .fold summary { padding-bottom: 8px; }
+body.theme-regular .mini-row { border-radius: 8px; padding: 8px 0; }
+body.theme-regular .foot { margin-top: 8px; }
+
+/* --------------------------------------------------------------------------
+   STYLE B — SKETCHY: a calm, cozy paper journal.
+   Soft ink, roomy irregular cards and quiet hand-drawn details. Every rule is
+   scoped to body.theme-sketchy so the other styles stay untouched.
+   -------------------------------------------------------------------------- */
+body.theme-sketchy {
+  --paper-ink: #4a4038;
+  --paper-line: rgba(74, 64, 56, 0.26);
+  --paper-shadow: 2px 2px 0px rgba(74, 64, 56, 0.22);
+  --paper-shadow-soft: 1px 1px 0 rgba(74, 64, 56, 0.16);
+  background: var(--bg);
+  color: var(--paper-ink);
+}
+/* Keep the same gentle ink legible on the dark Charcoal colour pack. */
+html[data-theme='charcoal'] body.theme-sketchy {
+  --paper-ink: #d8c9b8;
+  --paper-line: rgba(243, 233, 217, 0.24);
+  --paper-shadow: 2px 2px 0px rgba(243, 233, 217, 0.14);
+  --paper-shadow-soft: 1px 1px 0 rgba(243, 233, 217, 0.12);
+}
+
+/* Soft paper cards with generous breathing room. */
+body.theme-sketchy .block,
+body.theme-sketchy .fold {
+  background: var(--surface);
+  border: 1px solid var(--paper-line);
+  border-radius: 22px 14px 26px 16px / 16px 24px 14px 22px;
+  box-shadow: var(--paper-shadow);
+  padding: 26px 24px;
+  margin-bottom: 22px;
+}
+body.theme-sketchy .head { margin-bottom: 18px; }
+body.theme-sketchy .mode {
+  margin-bottom: 20px;
+  padding: 14px 20px;
+  background: var(--accent-soft);
+  border: 1px solid var(--paper-line);
+  border-radius: 18px 24px 16px 22px / 22px 16px 24px 18px;
+  box-shadow: var(--paper-shadow-soft);
+  color: var(--accent);
+}
+
+/* Cosy subject cards: name/topic left, stats and buttons right. */
+body.theme-sketchy .rows { gap: 12px; }
+body.theme-sketchy .row {
+  background: var(--accent-soft);
+  border: 1px solid var(--paper-line);
+  border-radius: 18px 24px 16px 22px / 22px 16px 24px 18px;
+  box-shadow: var(--paper-shadow-soft);
+  gap: 10px;
+  padding: 16px 18px;
+}
+body.theme-sketchy .row:last-child { border-bottom: 1px solid var(--paper-line); }
+body.theme-sketchy .row-main { flex: 1 1 170px; }
+body.theme-sketchy .row-main small { margin-top: 2px; }
+body.theme-sketchy .row-acts { margin-left: auto; }
+body.theme-sketchy .mini-row { border-bottom-color: var(--paper-line); }
+
+/* Peaceful pebble tabs with muted pastel fills — no thick outlines or tilts. */
+body.theme-sketchy .tabs {
+  border-bottom: 1px solid var(--paper-line);
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+body.theme-sketchy .tab {
+  border: 1px solid var(--paper-line);
+  border-radius: 18px 24px 16px 22px / 22px 16px 24px 18px;
+  background: var(--surface);
+  box-shadow: var(--paper-shadow-soft);
+  color: var(--muted);
+  padding: 9px 18px;
+  margin-bottom: 0;
+}
+body.theme-sketchy .tab.active {
+  background: var(--accent-soft);
+  border-color: var(--paper-line);
+  color: var(--accent);
+  font-weight: 650;
+}
+/* Slender hand-drawn slider lines with rounded leaf-like thumbs. */
+body.theme-sketchy .slider > span { align-items: center; gap: 8px; }
+body.theme-sketchy .slider output {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 28px; height: 28px;
+  border: 1px solid var(--paper-line);
+  border-radius: 50% 45% 52% 48% / 48% 52% 45% 50%;
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: var(--paper-shadow-soft);
+}
+body.theme-sketchy input[type='range'] {
+  -webkit-appearance: none; appearance: none;
+  height: 18px;
+  background: transparent;
+}
+body.theme-sketchy input[type='range']::-webkit-slider-runnable-track {
+  height: 4px;
+  border: 0;
+  border-radius: 50px;
+  background: linear-gradient(90deg, var(--line), var(--accent-soft), var(--line));
+}
+body.theme-sketchy input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 16px; height: 16px; margin-top: -6px;
+  border: 1px solid var(--paper-line);
+  border-radius: 60% 40% 55% 45% / 50% 55% 45% 50%;
+  background: var(--pet);
+  box-shadow: var(--paper-shadow-soft);
+  transition: transform 0.18s ease;
+}
+body.theme-sketchy input[type='range']::-webkit-slider-thumb:hover,
+body.theme-sketchy input[type='range']::-webkit-slider-thumb:active { transform: scale(1.06) rotate(-2deg); }
+body.theme-sketchy input[type='range']::-moz-range-track {
+  height: 4px;
+  border: 0;
+  border-radius: 50px;
+  background: linear-gradient(90deg, var(--line), var(--accent-soft), var(--line));
+}
+body.theme-sketchy input[type='range']::-moz-range-thumb {
+  width: 16px; height: 16px;
+  border: 1px solid var(--paper-line);
+  border-radius: 60% 40% 55% 45% / 50% 55% 45% 50%;
+  background: var(--pet);
+  box-shadow: var(--paper-shadow-soft);
+  transition: transform 0.18s ease;
+}
+body.theme-sketchy input[type='range']::-moz-range-thumb:hover,
+body.theme-sketchy input[type='range']::-moz-range-thumb:active { transform: scale(1.06) rotate(-2deg); }
+body.theme-sketchy .note {
+  border: 1px solid var(--paper-line);
+  border-radius: 16px 20px 14px 18px / 18px 14px 20px 16px;
+  background: var(--surface);
+  padding: 10px 14px;
+}
+
+/* Soft star badges; low attendance is a gentle terracotta tint, not a scribble. */
+body.theme-sketchy .row-pct {
+  min-width: 54px;
+  padding: 5px 8px;
+  text-align: center;
+  border: 1px solid var(--paper-line);
+  border-radius: 16px 20px 14px 18px / 18px 14px 20px 16px;
+  background: var(--accent-soft);
+  color: var(--good);
+  box-shadow: var(--paper-shadow-soft);
+}
+body.theme-sketchy .row-pct.ok::before { content: '✦ '; color: var(--good); font-size: 0.8em; }
+body.theme-sketchy .row-pct.low {
+  color: var(--bad);
+  border-color: var(--bad);
+  background: var(--accent-soft);
+  text-decoration: none;
+}
+body.theme-sketchy .row-pct.low::before { content: '· '; color: var(--bad); }
+
+/* Pebble buttons with unhurried hover and a gentle 0.97 press. */
+body.theme-sketchy button:not(.swatch) {
+  border: 1px solid var(--paper-line);
+  border-radius: 16px 20px 14px 18px / 18px 14px 20px 16px;
+  box-shadow: var(--paper-shadow-soft);
+  transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+body.theme-sketchy button:not(.swatch):active { transform: scale(0.97); }
+/* Tabs keep their own gentle shape after the generic button rule. */
+body.theme-sketchy button.tab {
+  border-radius: 18px 24px 16px 22px / 22px 16px 24px 18px;
+}
+body.theme-sketchy .row-acts button {
+  min-height: 32px;
+  padding: 6px 14px;
+}
+body.theme-sketchy .row-acts button[data-action='attendHour'] {
+  background: var(--accent-soft);
+  border-color: var(--paper-line);
+  color: var(--accent);
+}
+body.theme-sketchy .row-acts button[data-action='missHour'] {
+  background: var(--surface);
+  color: var(--muted);
+}
+body.theme-sketchy .row-acts button:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+body.theme-sketchy .row-acts button:active { transform: scale(0.97); }
+
+/* Tiny, quiet doodles tucked into corners — never crowded. */
+body.theme-sketchy .identity h1::after {
+  content: ' ✦'; color: var(--accent); font-size: 0.55em; opacity: 0.45;
+}
+body.theme-sketchy .head h2::after {
+  content: ' 〰'; color: var(--muted); font-size: 0.6em; opacity: 0.4;
+}
+body.theme-sketchy .block:nth-child(even) .head h2::after {
+  content: ' ❧'; color: var(--accent); opacity: 0.4;
+}
+body.theme-sketchy h3::after,
+body.theme-sketchy .fold summary::after { content: ''; }
+
+/* --------------------------------------------------------------------------
+   STYLE C — TECHNICAL: graph paper, ledger rows, terminal readouts
+   --grid-line follows the colour pack so dark mode stays readable.
+   -------------------------------------------------------------------------- */
+body.theme-technical {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 16px 16px;
+  font-variant-numeric: tabular-nums;
+}
+body.theme-technical .block,
+body.theme-technical .fold,
+body.theme-technical .sim-lead {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 0;
+  box-shadow: var(--tech-shadow);
+  padding: 18px 20px;
+  margin-bottom: 14px;
+}
+body.theme-technical .head { margin-bottom: 14px; }
+body.theme-technical .mode {
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  background: var(--ink);
+  color: var(--bg);
+  border: 1.5px solid var(--ink);
+  border-radius: 0;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+body.theme-technical .tabs {
+  border-bottom: 1.5px solid var(--line);
+  gap: 0;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  margin-bottom: 14px;
+}
+body.theme-technical .tab {
+  border: 1.5px solid var(--line);
+  border-right: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 9px 14px;
+  margin-bottom: 0;
+  white-space: nowrap;
+}
+body.theme-technical .tab:last-child { border-right: 1.5px solid var(--line); }
+body.theme-technical .tab.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+  font-weight: 700;
+}
+body.theme-technical input[type='text'],
+body.theme-technical input[type='date'],
+body.theme-technical input[type='time'],
+body.theme-technical input[type='number'],
+body.theme-technical select,
+body.theme-technical .note {
+  border: 1.5px solid var(--line);
+  border-radius: 0;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+}
+body.theme-technical button:not(.swatch) { border-radius: 0; }
+body.theme-technical .slider {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+}
+body.theme-technical .slider > span { align-items: center; gap: 8px; }
+body.theme-technical .slider output {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--accent);
+}
+body.theme-technical .slider output::before { content: '[ '; }
+body.theme-technical .slider output::after { content: ' ]'; }
+body.theme-technical input[type='range'] {
+  -webkit-appearance: none; appearance: none;
+  height: 16px;
+  background: transparent;
+}
+body.theme-technical input[type='range']::-webkit-slider-runnable-track {
+  height: 4px;
+  border: 1.5px solid var(--line);
+  border-radius: 0;
+  background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 10%);
+}
+body.theme-technical input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 10px; height: 18px; margin-top: -8px;
+  border: 1.5px solid var(--accent);
+  border-radius: 0;
+  background: var(--surface);
+}
+body.theme-technical input[type='range']::-moz-range-track {
+  height: 4px;
+  border: 1.5px solid var(--line);
+  border-radius: 0;
+  background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 10%);
+}
+body.theme-technical input[type='range']::-moz-range-thumb {
+  width: 10px; height: 18px;
+  border: 1.5px solid var(--accent);
+  border-radius: 0;
+  background: var(--surface);
+}
+body.theme-technical .rows { gap: 0; }
+body.theme-technical .row {
+  background: transparent;
+  border: 0;
+  border-bottom: 1.5px dashed var(--line);
+  border-radius: 0;
+  padding: 10px 4px;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+}
+body.theme-technical .row:last-child { border-bottom: 1.5px dashed var(--line); }
+body.theme-technical .row-main strong {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+body.theme-technical .row-value,
+body.theme-technical .row-pct {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+body.theme-technical .row-pct.low { color: var(--bad); font-weight: 700; }
+body.theme-technical .row-pct.low::before { content: '[! '; }
+body.theme-technical .row-pct.low::after { content: ' !]'; }
+body.theme-technical .row-acts button {
+  border: 1.5px solid var(--accent);
+  border-radius: 0;
+  background: transparent;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  min-height: 30px;
+  padding: 4px 10px;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+body.theme-technical .row-acts button[data-action='attendHour'] {
+  background: var(--accent);
+  color: var(--bg);
+}
+body.theme-technical .row-acts button:hover,
+body.theme-technical .row-acts button:active {
+  background: var(--accent);
+  color: var(--bg);
+}
+body.theme-technical .row-acts button[data-action='attendHour']:hover,
+body.theme-technical .row-acts button[data-action='attendHour']:active {
+  background: transparent;
+  color: var(--accent);
+}
+body.theme-technical .mini-row { border-bottom-style: dashed; font-family: var(--mono); }
+
+/* --------------------------------------------------------------------------
+   Small screens: keep all three styles readable when width is tight.
+   -------------------------------------------------------------------------- */
+@media (max-width: 520px) {
+  body.theme-regular .block,
+  body.theme-sketchy .block,
+  body.theme-technical .block { padding: 16px; }
+  body.theme-sketchy .block {
+    padding: 20px 18px;
+    border-radius: 20px 14px 24px 16px / 16px 22px 14px 20px;
+  }
+  body.theme-sketchy .tab { padding: 8px 14px; font-size: 0.78rem; }
+  body.theme-technical .tab { padding: 8px 9px; font-size: 0.66rem; }
+  body.theme-regular .row-acts button,
+  body.theme-technical .row-acts button { padding: 4px 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
